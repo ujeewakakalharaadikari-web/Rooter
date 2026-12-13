@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Gift For You!</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #121212;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            overflow: hidden;
+        }
+        .container {
+            padding: 20px;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background-color: #ff3b30;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.5);
+            transition: transform 0.2s;
+        }
+        button:active {
+            transform: scale(0.95);
+        }
+        #prank-screen {
+            display: none;
+            font-size: 50px;
+            animation: shake 0.2s infinite;
+        }
+        @keyframes shake {
+            0% { transform: translate(2px, 2px) rotate(0deg); }
+            25% { transform: translate(-2px, -2px) rotate(-2deg); }
+            50% { transform: translate(-2px, 2px) rotate(2deg); }
+            75% { transform: translate(2px, -2px) rotate(-1deg); }
+            100% { transform: translate(2px, 2px) rotate(0deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="start-screen">
+        <h2>ඔබට විශේෂ පණිවිඩයක් ඇත! 🎁</h2>
+        <p>එය බැලීමට පහත බොත්තම ඔබන්න</p>
+        <br>
+        <button onclick="startPrank()">පණිවිඩය බලන්න</button>
+    </div>
+
+    <div class="container" id="prank-screen">
+        <h1>🐔 කුක්කු කූඌඌඌ! 🐔</h1>
+    </div>
+
+    <!-- ඔයාගේ MP3 file එකේ නම මෙතනට දෙන්න -->
+    <audio id="prank-audio" src="rooster.mp3" loop></audio>
+
+    <script>
+        function startPrank() {
+            const audio = document.getElementById('prank-audio');
+            const startScreen = document.getElementById('start-screen');
+            const prankScreen = document.getElementById('prank-screen');
+
+            // Screen එක මාරු කිරීම
+            startScreen.style.display = 'none';
+            prankScreen.style.display = 'block';
+            document.body.style.backgroundColor = '#ff0000';
+
+            // Browser එකේ උපරිම සද්දය (1.0) සැකසීම
+            audio.volume = 1.0; 
+            
+            // සද්දය Play කිරීම
+            audio.play();
+
+            // තත්පර 10කට (10000 milliseconds) පසු සද්දය නතර කිරීම
+            setTimeout(() => {
+                audio.pause();
+                audio.currentTime = 0;
+                document.body.style.backgroundColor = '#121212';
+                prankScreen.innerHTML = "<h1>Prank එකක් බං! 😂</h1>";
+            }, 10000);
+        }
+    </script>
+
+</body>
+</html>
